@@ -1,0 +1,112 @@
+package com.ekitap.dao;
+
+import com.ekitap.model.Kullanici;
+import com.ekitap.util.Veritabani_Islemleri;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class KullaniciDAO {
+
+    public boolean kullaniciEkle(Kullanici kullanici){
+        String sql = "INSERT INTO kullanici (Kullanici_Adi, Kullanici_Sifre, Kullanici_Isim, Kullanici_Bakiye) VALUES (?,?,?,?)";
+        boolean basarili = false;
+
+        try(
+                Connection connection = Veritabani_Islemleri.dbBaglanti();
+                PreparedStatement statement = connection.prepareStatement(sql);
+                ) {
+            statement.setString(1, kullanici.getKullanici_adi());
+            statement.setString(2, kullanici.getKullanici_sifre());
+            statement.setString(3, kullanici.getKullanici_isim());
+            statement.setDouble(4, kullanici.getKullanici_bakiye());
+
+            if(statement.executeUpdate() > 0){
+                basarili = true;
+                System.out.println("Kullanici basarıyla eklendi...");
+            }
+        } catch (SQLException e) {
+            System.out.println("Kullanici eklenirken bir hata oluştu: " + e.getMessage());
+        }
+        return basarili;
+    }
+
+    public boolean kullaniciGuncelle(Kullanici kullanici){
+        String sql = "UPDATE kullanici SET Kullanici_Adi = ?, Kullanici_Sifre = ?, Kullanici_Isim = ?, Kullanici_Bakiye = ? WHERE  Kullanici_Id = ?";
+        boolean basarili = false;
+
+        try(
+                Connection connection = Veritabani_Islemleri.dbBaglanti();
+                PreparedStatement statement = connection.prepareStatement(sql);
+                ) {
+
+            statement.setString(1, kullanici.getKullanici_adi());
+            statement.setString(2, kullanici.getKullanici_sifre());
+            statement.setString(3, kullanici.getKullanici_isim());
+            statement.setDouble(4, kullanici.getKullanici_bakiye());
+            statement.setInt(5, kullanici.getKullanici_id());
+
+            if (statement.executeUpdate() > 0){
+                basarili = true;
+                System.out.println("Kullanici başarıyla güncellendi...");
+            }else{
+                System.out.println("Güncellenecek kullanıcı bulunamadı...");
+            }
+        } catch (SQLException e) {
+            System.out.println("Kullanıcı güncellenirken bir hata oluştu: " + e.getMessage());
+        }
+        return basarili;
+    }
+
+    public boolean kullaniciSil(int kullanici_id){
+        String sql = "DELETE FROM kullanici WHERE Kullanici_Id = ?";
+        boolean basarili = false;
+
+        try(
+                Connection connection = Veritabani_Islemleri.dbBaglanti();
+                PreparedStatement statement = connection.prepareStatement(sql);
+                ) {
+            statement.setInt(1, kullanici_id);
+
+            if (statement.executeUpdate() > 0){
+                basarili = true;
+                System.out.println("Kullanıcı başarıyla silindi...");
+            }else {
+                System.out.println("Silinecek kullanıcı bulunamadı...");
+            }
+        } catch (SQLException e) {
+            System.out.println("Kullanıcı silinirken bir hata oluştu: " + e.getMessage());
+        }
+        return basarili;
+    }
+
+    public List<Kullanici> tumKullanicilariGetir(){
+        List<Kullanici> kullaniciListesi = new ArrayList<>();
+        String sql = "SELECT * FROM kullanici";
+
+        try(
+                Connection connection = Veritabani_Islemleri.dbBaglanti();
+                PreparedStatement statement = connection.prepareStatement(sql);
+                ResultSet rs = statement.executeQuery();
+                ) {
+            while (rs.next()){
+                Kullanici kullanici = new Kullanici();
+
+                kullanici.setKullanici_id(rs.getInt("Kullanici_Id"));
+                kullanici.setKullanici_adi(rs.getString("Kullanici_Adi"));
+                kullanici.setKullanici_sifre(rs.getString("Kullanici_Sifre"));
+                kullanici.setKullanici_isim(rs.getString("Kullanici_Isim"));
+                kullanici.setKullanici_bakiye(rs.getDouble("Kullanici_Bakiye"));
+
+                kullaniciListesi.add(kullanici);
+            }
+        } catch (SQLException e) {
+            System.out.println("Kullanıcılar listelenirken bir hata oluştu: " + e.getMessage());
+        }
+        return kullaniciListesi;
+    }
+}
