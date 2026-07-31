@@ -6,6 +6,18 @@ public class Kullanici {
     private String kullanici_sifre;
     private String kullanici_isim;
     private double kullanici_bakiye;
+    private String kullanici_rol;
+
+    public Kullanici(){}
+
+    public Kullanici(int kullanici_id, String kullanici_adi, String kullanici_sifre, String kullanici_isim, double kullanici_bakiye, String kullanici_rol){
+        this.kullanici_id = kullanici_id;
+        this.kullanici_adi = kullanici_adi;
+        this.kullanici_sifre = kullanici_sifre;
+        this.kullanici_isim = kullanici_isim;
+        this.kullanici_bakiye = kullanici_bakiye;
+        this.kullanici_rol = kullanici_rol;
+    }
 
     public int getKullanici_id() {
         return kullanici_id;
@@ -46,4 +58,8 @@ public class Kullanici {
     public void setKullanici_bakiye(double kullanici_bakiye) {
         this.kullanici_bakiye = kullanici_bakiye;
     }
+
+    public String getKullanici_rol(){ return kullanici_rol; }
+
+    public void setKullanici_rol(String kullanici_rol){ this.kullanici_rol = kullanici_rol; }
 }

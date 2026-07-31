@@ -1,0 +1,19 @@
+body {
+    font-family: sans-serif;
+    text-align: center;
+    padding-top: 100px;
+    background-color: #f8f9fa;
+}
+
+.btn-giris {
+    padding: 10px 25px;
+    background-color: #0d3efd;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 18px;
+}
+
+.btn-giris:hover {
+    background-color: #0b5efd;
+}

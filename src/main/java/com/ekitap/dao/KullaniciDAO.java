@@ -109,4 +109,32 @@ public class KullaniciDAO {
         }
         return kullaniciListesi;
     }
+
+    public Kullanici girisYap(String girilenAd, String girilenSifre){
+        String sql = "SELECT * FROM kullanici WHERE Kullanici_Adi = ? AND Kullanici_Sifre = ?";
+        Kullanici bulunanKullanici = null;
+
+        try(
+                Connection connection = Veritabani_Islemleri.dbBaglanti();
+                PreparedStatement statement = connection.prepareStatement(sql);
+                ) {
+            statement.setString(1, girilenAd);
+            statement.setString(2, girilenSifre);
+
+            try( ResultSet rs = statement.executeQuery() ) {
+                if(rs.next()){
+                    bulunanKullanici = new Kullanici();
+                    bulunanKullanici.setKullanici_id(rs.getInt("Kullanici_Id"));
+                    bulunanKullanici.setKullanici_adi(rs.getString("Kullanici_Adi"));
+                    bulunanKullanici.setKullanici_sifre(rs.getString("Kullanici_Sifre"));
+                    bulunanKullanici.setKullanici_isim(rs.getString("Kullanici_Isim"));
+                    bulunanKullanici.setKullanici_bakiye(rs.getDouble("Kullanici_Bakiye"));
+                    bulunanKullanici.setKullanici_rol(rs.getString("Kullanici_Rol"));
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Giriş işlemi sırasında hata oluştu: " + e.getMessage());
+        }
+        return bulunanKullanici;    //Bulunamazsa null döner
+    }
 }

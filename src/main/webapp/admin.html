@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Yönetici Paneli</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- SOL MENÜ -->
+        <aside class="sidebar">
+            <div class="logo-box">
+                <h2>E_KİTAP</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" onclick="paneliGoster('hosgeldinPaneli')">Ana Sayfa</a></li>
+                <li><a href="#" onclick="paneliGoster('kullaniciPaneli')">Kullanıcılar</a></li>
+                <li><a href="#">Kitaplar (Yakında)</a></li>
+                <li><a href="#">Ayarlar (Yakında)</a></li>
+                <li><a href="#" class="cikis-link" onclick="cikisYap()">Çıkış Yap</a></li>
+            </ul>
+        </aside>
+
+        <!-- SAĞ İÇERİK -->
+        <main class="main-content">
+
+            <!-- 1.panel: hoşgeldiniz -->
+            <div id="hosgeldinPaneli" class="panel aktif-panel">
+                <div class="welcome-container">
+                    <h1>HOŞGELDİNİZ</h1>
+                </div>
+            </div>
+
+            <!-- 2.panel: Kullanıcı Yönetimi -->
+            <div id="kullaniciPaneli" class="panel">
+                <div class="container">
+                    <h1>Kullanıcı Yönetim Paneli</h1>
+
+                    <div style="display: flex; justify-content: space-between">
+                        <button class="btn btn-yesil" onclick="formuAc('ekle')">+ Yeni Kullanıcı Ekle</button>
+                    </div>
+
+                    <!-- ekleme/guncelleme -->
+                    <div id="formKutusu" style="display: none">
+                        <h3 id="formBaslik">Kullanıcı Ekle</h3>
+                        <form id="kullaniciFormu">
+                            <input type="hidden" id="kId">
+                            <div class="form-grup">
+                                <label>İsim Soyisim</label>
+                                <input type="text" id="kIsim" required>
+                            </div>
+                            <div class="form-grup">
+                                <label>Kullanıcı Adı</label>
+                                <input type="text" id="kAdi" required>
+                            </div>
+                            <div class="form-grup">
+                                <label>Şifre:</label>
+                                <input type="text" id="kSifre" required>
+                            </div>
+                            <div class="form-grup">
+                                <label>Bakiye:</label>
+                                <input type="number" step="0.01" id="kBakiye" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-mavi" style="margin-top: 10px;">Kaydet</button>
+                            <button type="button" class="btn btn-kirmizi" onclick="formuKapat()">İptal</button>
+                        </form>
+                    </div>
+
+                    <!-- Kullanıcı tablosu -->
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>İsim Soyisim</th>
+                                <th>Kullanıcı Adı</th>
+                                <th>Bakiye</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabloGovdesi">
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+<script src="scripts/admin.js"></script>
+</body>
+</html>

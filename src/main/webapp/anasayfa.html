@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Kitap Ana Sayfa</title>
+    <link rel="stylesheet" href="css/anasayfa.css">
+</head>
+<body>
+
+    <!-- Üst Menü -->
+    <header class="navbar">
+        <div class="logo">
+            <!-- Kitap İkonu -->
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+            </svg>
+            E-KİTAP
+        </div>
+
+        <nav class="nav-links">
+            <div class="dropdown">
+                <button class="dropbtn" onclick="toggleDropdown(event, 'yazarDropdown')">Yazarlar</button>
+                <ul id="yazarDropdown" class="dropdown-content">
+
+                </ul>
+            </div>
+
+            <div class="dropdown">
+                <button class="dropbtn" onclick="toggleDropdown(event, 'kategoriDropdown')">Kategoriler</button>
+                <ul id="kategoriDropdown" class="dropdown-content">
+
+                </ul>
+            </div>
+
+            <div class="dropdown">
+                <button class="dropbtn" onclick="toggleDropdown(event, 'yayineviDropdown')">Yayınevleri</button>
+                <ul id="yayineviDropdown" class="dropdown-content">
+
+                </ul>
+            </div>
+        </nav>
+
+        <div class="profile">
+            <button class="profilbtn" onclick="profilAc()">Profil</button>
+        </div>
+    </header>
+
+    <!-- Kitapların listelendiği alan -->
+    <main class="container">
+        <!-- Filtreleri sıfırla -->
+        <button class="btn-sifirla" onclick="kitaplariListele(tumKitaplar)">Tüm Kitapları Göster</button>
+
+        <div id="kitapGrid" class="book-grid">
+            <!-- Kitap Kartları -->
+        </div>
+    </main>
+
+    <script src="scripts/anasayfa.js"></script>
+</body>
+</html>

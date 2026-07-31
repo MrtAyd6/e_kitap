@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Kayıt Ol</title>
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+    <div class="login-kutu">
+        <h2>Yeni Hesap Oluştur</h2>
+        <form id="kayitFormu">
+            <div class="form-grup">
+                <label>İsim Soyisim</label>
+                <input type="text" id="isim" required>
+            </div>
+            <div class="form-grup">
+                <label>Kullanıcı Adı</label>
+                <input type="text" id="kullaniciAdi" required>
+            </div>
+            <div class="form-grup">
+                <label>Şifre</label>
+                <input type="password" id="sifre" required>
+            </div>
+            <div class="form-grup">
+                <label>Şifre Onay</label>
+                <input type="password" id="sifreOnay" required>
+            </div>
+            <button type="submit" class="giris-btn">Kayıt Ol</button>
+        </form>
+        <div style="margin-top: 15px; text-align: center; font-size: 14px">
+            Zaten hesabın var mı ? <a href="login.html">Giriş Yap</a>
+        </div>
+    </div>
+</body>
+</html>
