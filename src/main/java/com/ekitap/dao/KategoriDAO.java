@@ -81,7 +81,7 @@ public class KategoriDAO {
 
     public List<Kategori> tumKategorileriGetir(){
         List<Kategori> kategoriListesi = new ArrayList<>();
-        String sql = "SELECT * FROM kategori";
+        String sql = "SELECT * FROM kategori ORDER BY Kategori_Adi";
 
         try(
                 Connection connection = Veritabani_Islemleri.dbBaglanti();
@@ -101,5 +101,30 @@ public class KategoriDAO {
             System.out.println("Kategoriler listlenirken bir hata oluştu: " + e.getMessage());
         }
         return kategoriListesi;
+    }
+
+    public Kategori kategoriGetir(int kategori_id){
+        Kategori kategori = null;
+        String sql = "SELECT * FROM kategori WHERE Kategori_Id = ?";
+
+        try(
+                Connection connection = Veritabani_Islemleri.dbBaglanti();
+                PreparedStatement statement = connection.prepareStatement(sql);
+        ){
+            statement.setInt(1, kategori_id);
+
+            try(
+                    ResultSet rs = statement.executeQuery();
+            ) {
+                if (rs.next()){
+                    kategori = new Kategori();
+                    kategori.setKategori_id(rs.getInt("Kategori_Id"));
+                    kategori.setKategori_adi(rs.getString("Kategori_Adi"));
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Kategori çekilirken bir hata oluştu: " + e.getMessage());
+        }
+        return kategori;
     }
 }

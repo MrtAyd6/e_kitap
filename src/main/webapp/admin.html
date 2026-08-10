@@ -18,8 +18,8 @@
             <ul class="nav-menu">
                 <li><a href="#" onclick="paneliGoster('hosgeldinPaneli')">Ana Sayfa</a></li>
                 <li><a href="#" onclick="paneliGoster('kullaniciPaneli')">Kullanıcılar</a></li>
-                <li><a href="#">Kitaplar (Yakında)</a></li>
-                <li><a href="#">Ayarlar (Yakında)</a></li>
+                <li><a href="#" onclick="paneliGoster('kitapPaneli')">Kitaplar</a></li>
+                <li><a href="#" onclick="paneliGoster('ayarlarPaneli')">Ayarlar</a></li>
                 <li><a href="#" class="cikis-link" onclick="cikisYap()">Çıkış Yap</a></li>
             </ul>
         </aside>
@@ -71,20 +71,212 @@
                     </div>
 
                     <!-- Kullanıcı tablosu -->
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>İsim Soyisim</th>
-                                <th>Kullanıcı Adı</th>
-                                <th>Bakiye</th>
-                                <th>İşlemler</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tabloGovdesi">
+                    <div class="table-scroll-container" style="max-height: 400px;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>İsim Soyisim</th>
+                                    <th>Kullanıcı Adı</th>
+                                    <th>Bakiye</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabloGovdesi">
+    
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
 
-                        </tbody>
-                    </table>
+            <!-- 3.panel: Kitap Yönetimi -->
+            <div id="kitapPaneli" class="panel">
+                <div class="container">
+                    <h1>Kitap Yönetim Paneli</h1>
+
+                    <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+                        <button class="btn btn-yesil" onclick="kitapFormuAc('ekle')">+ Yeni Kitap Ekle</button>
+                        <button class="btn btn-sari" onclick="indirimFormuAc()">% İndirim Uygula</button>
+                    </div>
+
+                    <!-- İndirim Formu -->
+                    <div id="indirimKutusu" style="display: none; margin-top: 15px; padding: 15px; background: #fff3cd; border-radius: 8px;">
+                        <h3>Toplu İndirim Uygula</h3>
+                        <form id="indirimFormu">
+                            <div class="form-grup">
+                                <label>İndirim Oranı (%)</label>
+                                <input type="number" id="indirimOrani" min="1" max="99" required placeholder="örn: 20">
+                            </div>
+                            <button type="submit" class="btn btn-sari" style="margin-top: 10px;">Tüm Kitaplara Uygula</button>
+                            <button type="button" class="btn btn-kirmizi" onclick="document.getElementById('indirimKutusu').style.display='none'">İptal</button>
+                        </form>
+                    </div>
+
+                    <!-- Kitap ekleme/güncelleme formu -->
+                    <div id="kitapFormKutusu" style="display: none; margin-top: 15px;">
+                        <h3 id="kitapFormBaslik">Kitap Ekle</h3>
+                        <form id="kitapFormu">
+                            <input type="hidden" id="kitapId">
+                            <div class="form-grup">
+                                <label>Kitap Adı</label>
+                                <input type="text" id="kitapAdi" required>
+                            </div>
+                            <div class="form-grup">
+                                <label>Yazar</label>
+                                <select id="kitapYazarId" required></select>
+                            </div>
+                            <div class="form-grup">
+                                <label>Kategori</label>
+                                <select id="kitapKategoriId" required></select>
+                            </div>
+                            <div class="form-grup">
+                                <label>Yayınevi</label>
+                                <select id="kitapYayineviId" required></select>
+                            </div>
+                            <div class="form-grup">
+                                <label>Sayfa Sayısı</label>
+                                <input type="number" id="kitapSayfaSayisi" required>
+                            </div>
+                            <div class="form-grup">
+                                <label>Stok</label>
+                                <input type="number" id="kitapStok" required>
+                            </div>
+                            <div class="form-grup">
+                                <label>Fiyat</label>
+                                <input type="number" step="0.01" id="kitapFiyat" required>
+                            </div>
+                            <div class="form-grup">
+                                <label>Açıklama</label>
+                                <textarea id="kitapAciklama" rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-mavi" style="margin-top: 10px;">Kaydet</button>
+                            <button type="button" class="btn btn-kirmizi" onclick="kitapFormuKapat()">İptal</button>
+                        </form>
+                    </div>
+
+                    <!-- Kitap tablosu -->
+                    <div class="table-scroll-container" style="max-height: 400px;">
+                        <table style="margin-top: 15px;">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Kitap Adı</th>
+                                    <th>Fiyat</th>
+                                    <th>Stok</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody id="kitapTabloGovdesi"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4.panel: Ayarlar -->
+            <div id="ayarlarPaneli" class="panel">
+                <div class="container">
+                    <h1>Ayarlar</h1>
+
+                    <!-- GRID CONTAINER BAŞLANGIÇ -->
+                    <div class="settings-grid">
+                        
+                        <!-- Kategori Yönetimi -->
+                        <div class="settings-card">
+                            <h2>Kategori Yönetimi</h2>
+                            <button class="btn btn-yesil" onclick="kategoriFormuAc('ekle')">+ Yeni Kategori</button>
+                            <div id="kategoriFormKutusu" style="display: none; margin-top: 10px;">
+                                <form id="kategoriFormu">
+                                    <input type="hidden" id="kategoriFormId">
+                                    <div class="form-grup">
+                                        <label>Kategori Adı</label>
+                                        <input type="text" id="kategoriFormAdi" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-mavi" style="margin-top: 10px;">Kaydet</button>
+                                    <button type="button" class="btn btn-kirmizi" onclick="document.getElementById('kategoriFormKutusu').style.display='none'">İptal</button>
+                                </form>
+                            </div>
+
+                            <div class="table-scroll-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Kategori Adı</th>
+                                            <th>İşlemler</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="kategoriTabloGovdesi"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Yazar Yönetimi -->
+                        <div class="settings-card">
+                            <h2>Yazar Yönetimi</h2>
+                            <button class="btn btn-yesil" onclick="yazarFormuAc('ekle')">+ Yeni Yazar</button>
+                            <div id="yazarFormKutusu" style="display: none; margin-top: 10px;">
+                                <form id="yazarFormu">
+                                    <input type="hidden" id="yazarFormId">
+                                    <div class="form-grup">
+                                        <label>Yazar Adı</label>
+                                        <input type="text" id="yazarFormAdi" required>
+                                    </div>
+                                    <div class="form-grup">
+                                        <label>Biyografi</label>
+                                        <textarea id="yazarFormBiyografi" rows="2"></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-mavi" style="margin-top: 10px;">Kaydet</button>
+                                    <button type="button" class="btn btn-kirmizi" onclick="document.getElementById('yazarFormKutusu').style.display='none'">İptal</button>
+                                </form>
+                            </div>
+
+                            <div class="table-scroll-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Yazar Adı</th>
+                                            <th>İşlemler</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="yazarTabloGovdesi"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Yayınevi Yönetimi -->
+                        <div class="settings-card">
+                            <h2>Yayınevi Yönetimi</h2>
+                            <button class="btn btn-yesil" onclick="yayineviFormuAc('ekle')">+ Yeni Yayınevi</button>
+                            <div id="yayineviFormKutusu" style="display: none; margin-top: 10px;">
+                                <form id="yayineviFormu">
+                                    <input type="hidden" id="yayineviFormId">
+                                    <div class="form-grup">
+                                        <label>Yayınevi Adı</label>
+                                        <input type="text" id="yayineviFormAdi" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-mavi" style="margin-top: 10px;">Kaydet</button>
+                                    <button type="button" class="btn btn-kirmizi" onclick="document.getElementById('yayineviFormKutusu').style.display='none'">İptal</button>
+                                </form>
+                            </div>
+
+                            <div class="table-scroll-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Yayınevi Adı</th>
+                                            <th>İşlemler</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="yayineviTabloGovdesi"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- GRID CONTAINER BİTİŞ -->
                 </div>
             </div>
         </main>

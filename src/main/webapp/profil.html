@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Profilim - E-KİTAP</title>
+    <link rel="stylesheet" href="css/profil.css">
+</head>
+<body>
+    <!-- Üst menü -->
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='anasayfa.html'" style="cursor: pointer;">📖 E-KİTAP</div>
+
+        <div class="navbar-links">
+            <button class="sepet-btn" onclick="window.location.href='sepet.html'">🛒 Sepet</button>
+            <div class="bakiye-gosterge" style="color: white; font-weight: bold; background: #2c2c44; padding: 8px 15px; border-radius: 20px; font-size: 14px;">
+                Bakiye: <span id="navbarBakiye">0.00</span> TL
+            </div>
+            <span class="profil-link" id="navbarKullaniciAdi">👤 Profil</span>
+            <button class="sepet-btn" onclick="cikisYap()" style="color: #e74c3c; border-color: #e74c3c;">Çıkış</button>
+        </div>
+    </nav>
+
+    <!-- İçerik alanı -->
+    <div class="profile-container">
+        <h1 class="page-title">Hesabım</h1>
+
+        <div class="profile-grid">
+            <!-- Profil bilgileri -->
+            <div class="block">
+                <h3>Profil Bilgilerini Güncelle</h3>
+
+                <form id="profileForm">
+                    <div class="form-grup">
+                        <label>Ad Soyad</label>
+                        <input type="text" name="fullName" id="profilIsim" placeholder="Yükleniyor...">
+                    </div>
+                    <div class="form-grup">
+                        <label>Kullanıcı Adı</label>
+                        <input type="text" name="kullaniciAdi" id="profilKullaniciAdi" placeholder="Yükleniyor..." readonly>
+                    </div>
+                    <button type="submit" class="btn-blue">Bilgileri Kaydet</button>
+                </form>
+            </div>
+
+            <!-- Şifre güncelleme -->
+            <div class="block">
+                <h3>Şifre Güncelle</h3>
+                <form id="passwordForm">
+                    <div class="form-grup">
+                        <label>Mevcut Şifre</label>
+                        <input type="password" name="currentPassword" placeholder="******" required>
+                    </div>
+                    <div class="form-grup">
+                        <label>Yeni Şifre</label>
+                        <input type="password" name="newPassword" placeholder="******" required>
+                    </div>
+                    <div class="form-grup">
+                        <label>Yeni Şİfre Onay</label>
+                        <input type="password" name="confirmPassword" placeholder="******" required>
+                    </div>
+                    <button type="submit" class="btn-blue">Şifreyi Değiştir</button>
+                </form>
+            </div>
+
+            <!-- Bakiye Yükleme -->
+            <div class="block">
+                <h3>Bakiye Yükle</h3>
+                <form id="bakiyeForm">
+                    <div class="form-grup">
+                        <label>Yüklenecek Tutar (TL)</label>
+                        <input type="number" name="miktar" id="bakiyeMiktar" min="1" step="1" placeholder="Örn: 50" required>
+                    </div>
+                    <button type="submit" class="btn-blue" style="background-color: #27ae60;">Bakiye Yükle</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Siparişlerim -->
+        <div class="block orders-block">
+            <h3>Siparişlerim</h3>
+            <div style="overflow-x: auto;">
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>Sipariş No</th>
+                            <th>Tarih</th>
+                            <th>Kitaplar</th>
+                            <th>Tutar</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="ordersTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/profil.js"></script>
+</body>
+</html>

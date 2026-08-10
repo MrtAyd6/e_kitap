@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Sepetim - E_KİTAP</title>
+    <link rel="stylesheet" href="css/sepet.css">
+</head>
+<body>
+    <!-- Üst menü -->
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='anasayfa.html'" style="cursor: pointer;">📖 E-KİTAP</div>
+        <div class="navbar-links">
+            <button class="sepet-btn" onclick="window.location.href='sepet.html'">
+                🛒 <span id="sepetTutar">0.00</span> TL
+            </button>
+            <div class="bakiye-gosterge" style="color: white; font-weight: bold; background: #2c2c44; padding: 8px 15px; border-radius: 20px; font-size: 14px;">
+                Bakiye: <span id="navbarBakiye">0.00</span> TL
+            </div>
+            <span class="profil-link" onclick="window.location.href='profil.html'">👤 Profil</span>
+        </div>
+    </nav>
+
+    <!-- Sepet içeriği -->
+    <div class="sepet-container">
+        <h1 class="page-title">Sepetim</h1>
+
+        <div id="sepetIcerik">
+            <p>Sepet yükleniyor...</p>
+        </div>
+
+        <!-- Alt toplam ve satın al -->
+        <div class="sepet-alt" id="sepetAlt" style="display: none;">
+            <div class="toplam-tutar">
+                Toplam: <strong><span id="toplamTutarText">0.00</span> TL</strong>
+            </div>
+            <button class="btn-satin-al" id="btnSatinAl">Satin Al</button>
+        </div>
+    </div>
+
+    <script src="scripts/sepet.js"></script>
+</body>
+</html>

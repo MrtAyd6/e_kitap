@@ -98,13 +98,40 @@ public class SiparisDAO {
                 siparis.setSiparis_id(rs.getInt("Siparis_Id"));
                 siparis.setKullanici_id(rs.getInt("Kullanici_Id"));
                 siparis.setKitap_id(rs.getInt("Kitap_Id"));
-                siparis.setSiparis_tutar(rs.getFloat("Siparis_Tutar"));
+                siparis.setSiparis_tutar(rs.getDouble("Siparis_Tutar"));
                 siparis.setSiparis_tarih(rs.getDate("Siparis_Tarih"));
 
                 siparisListesi.add(siparis);
             }
         } catch (SQLException e) {
             System.out.println("Siparisler listelenirken bir hata oluştu: " + e.getMessage());
+        }
+        return siparisListesi;
+    }
+
+    public List<Siparis> kullanicininSiparisleriniGetir(int kullaniciId){
+        List<Siparis> siparisListesi = new ArrayList<>();
+        String sql = "SELECT * FROM siparis WHERE Kullanici_Id = ? ORDER BY Siparis_Tarih DESC";
+
+        try(
+                Connection connection = Veritabani_Islemleri.dbBaglanti();
+                PreparedStatement statement = connection.prepareStatement(sql);
+                ){
+            statement.setInt(1, kullaniciId);
+
+            try (ResultSet rs = statement.executeQuery()) {
+                while (rs.next()){
+                    Siparis siparis = new Siparis();
+                    siparis.setSiparis_id(rs.getInt("Siparis_Id"));
+                    siparis.setKullanici_id(rs.getInt("Kullanici_Id"));
+                    siparis.setKitap_id(rs.getInt("Kitap_Id"));
+                    siparis.setSiparis_tutar(rs.getDouble("Siparis_Tutar"));
+                    siparis.setSiparis_tarih(rs.getDate("Siparis_Tarih"));
+                    siparisListesi.add(siparis);
+                }
+            }
+        }catch (SQLException e){
+            System.out.println("Kullanıcının siparişleri çekilirken hata: " + e.getMessage());
         }
         return siparisListesi;
     }

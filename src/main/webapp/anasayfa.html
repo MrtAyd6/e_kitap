@@ -41,15 +41,29 @@
             </div>
         </nav>
 
+        <!-- Arama barı -->
+        <div class="arama-kutusu navbar-arama">
+            <input type="text" id="aramaInput" placeholder="Kitap adı ile ara..." oninput="kitapAra()">
+        </div>
+
         <div class="profile">
-            <button class="profilbtn" onclick="profilAc()">Profil</button>
+            <button class="sepet-btn" onclick="window.location.href='sepet.html'">
+                🛒 <span id="sepetTutar">0.00</span> TL
+            </button>
+            <div class="bakiye-gosterge" style="color: white; font-weight: bold; background: #2c2c44; padding: 8px 15px; border-radius: 20px; font-size: 14px;">
+                Bakiye: <span id="navbarBakiye">0.00</span> TL
+            </div>
+            <button class="profil-link" onclick="profilAc()">👤 Profil</button>
         </div>
     </header>
 
     <!-- Kitapların listelendiği alan -->
     <main class="container">
-        <!-- Filtreleri sıfırla -->
-        <button class="btn-sifirla" onclick="kitaplariListele(tumKitaplar)">Tüm Kitapları Göster</button>
+        <!-- Filtreleri sıfırla ve Aktif Filtre -->
+        <div class="filtre-bilgi-alani" style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+            <button class="btn-sifirla" style="margin-bottom: 0;" onclick="tumKitaplariGoster()">Tüm Kitapları Göster</button>
+            <span id="aktifFiltreMetni" style="font-weight: 500; color: #555;"></span>
+        </div>
 
         <div id="kitapGrid" class="book-grid">
             <!-- Kitap Kartları -->

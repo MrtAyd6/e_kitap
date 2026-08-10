@@ -81,7 +81,7 @@ public class YazarDAO {
 
     public List<Yazar> tumYazarlariGetir(){
         List<Yazar> yazarListesi = new ArrayList<>();
-        String sql = "SELECT * FROM yazar";
+        String sql = "SELECT * FROM yazar ORDER BY Yazar_Adi";
 
         try(
                 Connection connection = Veritabani_Islemleri.dbBaglanti();
@@ -101,5 +101,31 @@ public class YazarDAO {
             System.out.println("Yazarlar listelenirken bir hata oluştu: " + e.getMessage());
         }
         return yazarListesi;
+    }
+
+    public Yazar yazarGetir(int yazar_id){
+        Yazar yazar = null;
+        String sql = "SELECT * FROM yazar WHERE Yazar_Id = ?";
+
+        try(
+                Connection connection = Veritabani_Islemleri.dbBaglanti();
+                PreparedStatement statement = connection.prepareStatement(sql);
+                ){
+            statement.setInt(1, yazar_id);
+
+            try(
+                    ResultSet rs = statement.executeQuery();
+                    ) {
+                if (rs.next()){
+                    yazar = new Yazar();
+                    yazar.setYazar_id(rs.getInt("Yazar_Id"));
+                    yazar.setYazar_adi(rs.getString("Yazar_Adi"));
+                    yazar.setBiyografi(rs.getString("Biyografi"));
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Yazar çekilirken bir hata oluştu: " + e.getMessage());
+        }
+        return yazar;
     }
 }

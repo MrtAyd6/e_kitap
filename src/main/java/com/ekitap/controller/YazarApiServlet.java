@@ -34,6 +34,9 @@ public class YazarApiServlet extends HttpServlet {
             case "/yazarlarigetir":
                 tumYazarlariGetir(out);
                 break;
+            case "/yazargetir":
+                yazarGetir(request, response, out);
+                break;
             default:
                 out.print("{\"error\": \"Bulunamadı\"}");
                 break;
@@ -54,11 +57,13 @@ public class YazarApiServlet extends HttpServlet {
 
         switch (pathInfo){
             case "/ekle":
-                out.print("{\"success\": true, \"mesaj\": \"Yazar eklendi\"}");
+                yazarEkle(request, out);
                 break;
             case "/sil":
+                yazarSil(request, out);
                 break;
             case "/guncelle":
+                yazarGuncelle(request, out);
                 break;
             default:
                 out.print("{\"error\": \"Bulunamadı\"}");
@@ -70,6 +75,59 @@ public class YazarApiServlet extends HttpServlet {
         List<Yazar> yazarListesi = dao.tumYazarlariGetir();
         String jsonCevap = gson.toJson(yazarListesi);
         out.print(jsonCevap);
+    }
+
+    private void yazarGetir(HttpServletRequest request, HttpServletResponse response, PrintWriter out){
+        String idParam = request.getParameter("id");
+
+        if (idParam == null || idParam.isEmpty()){
+            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            out.print("{\"error\": \"Geçersiz veya eksik ID\"}");
+            return;
+        }
+
+        int id;
+        try{
+            id = Integer.parseInt(idParam);
+        }catch (NumberFormatException e){
+            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            out.print("{\"error\": \"ID formatı hatalı\"}");
+            return;
+        }
+
+        Yazar yazar = dao.yazarGetir(id);
+        if (yazar == null){
+            response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+            out.print("{\"error\": \"Yazar bulunamadı\"}");
+            return;
+        }
+
+        out.print(gson.toJson(yazar));
+    }
+
+    private void yazarEkle(HttpServletRequest request, PrintWriter out){
+        try{ request.setCharacterEncoding("UTF-8"); } catch (Exception e) {}
+        Yazar yazar = new Yazar();
+        yazar.setYazar_adi(request.getParameter("yazarAdi"));
+        yazar.setBiyografi(request.getParameter("biyografi"));
+        boolean sonuc = dao.yazarEkle(yazar);
+        out.print("{\"success\": " + sonuc + "}");
+    }
+
+    private void yazarGuncelle(HttpServletRequest request, PrintWriter out){
+        try{ request.setCharacterEncoding("UTF-8"); } catch (Exception e) {}
+        Yazar yazar = new Yazar();
+        yazar.setYazar_id(Integer.parseInt(request.getParameter("id")));
+        yazar.setYazar_adi(request.getParameter("yazarAdi"));
+        yazar.setBiyografi(request.getParameter("biyografi"));
+        boolean sonuc = dao.yazarGuncelle(yazar);
+        out.print("{\"success\": " + sonuc + "}");
+    }
+
+    private void yazarSil(HttpServletRequest request, PrintWriter out){
+        int id = Integer.parseInt(request.getParameter("id"));
+        boolean sonuc = dao.yazarSil(id);
+        out.print("{\"success\": " + sonuc + "}");
     }
 
     private void ayarlariYap(HttpServletResponse response){

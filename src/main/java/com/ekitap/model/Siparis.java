@@ -1,5 +1,6 @@
 package com.ekitap.model;
 
+
 import java.sql.Date;
 
 public class Siparis {

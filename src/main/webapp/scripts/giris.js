@@ -13,7 +13,7 @@ document.getElementById('girisFormu').addEventListener('submit', function (e) {
     formData.append('sifre', sifre);
 
     //Javaya istek at
-    fetch('/girisApi', {
+    fetch('/api/auth/giris', {
         method: 'POST',
         body: formData
     })
@@ -27,7 +27,7 @@ document.getElementById('girisFormu').addEventListener('submit', function (e) {
                 if(data.rol === 'admin'){
                     window.location.href = "admin.html";
                 }else{
-                    window.location.href = "index.html";
+                    window.location.href = "anasayfa.html";
                 }
             }else{
                 //Giriş başarısız

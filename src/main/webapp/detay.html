@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Kitap Detayı | E-KİTAP</title>
+    <link rel="stylesheet" href="css/detay.css">
+</head>
+<body>
+
+    <!-- Üst Menü -->
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='anasayfa.html'" style="cursor: pointer;">📖 E-KİTAP</div>
+        <div class="navbar-links">
+            <button class="sepet-btn" onclick="window.location.href='sepet.html'">🛒 Sepet</button>
+            <div class="bakiye-gosterge" style="color: white; font-weight: bold; background: #2c2c44; padding: 8px 15px; border-radius: 20px; font-size: 14px;">
+                Bakiye: <span id="navbarBakiye">0.00</span> TL
+            </div>
+            <span class="profil-link" onclick="window.location.href='profil.html'">👤 Profil</span>
+        </div>
+    </nav>
+
+    <!-- Ana içerik -->
+    <div class="container">
+
+        <!-- Yönlendirme -->
+        <div class="breadcrumb">
+            <span>Anasayfa</span> > <span>Kategoriler</span> > <span id="bookCategory">Dünya Klasikleri</span> > <span id="bookName">1984</span>
+        </div>
+
+        <!-- Detay Kartı -->
+        <div class="book-detail-card">
+
+            <!-- Sol: Kştap kapağı -->
+            <div class="book-image-container">
+                <img src="Images/4.jpg" alt="1984 - George Orwell" class="book-cover">
+            </div>
+
+            <!-- Sağ: bilgiler -->
+            <div class="book-info">
+                <h1 class="book-title" id="bookTitle">1984</h1>
+                <div class="book-author" id="bookAuthor">George Orwell</div>
+                <div class="book-price" id="bookPrice">65.00 TL</div>
+                <div class="action-buttons">
+                    <button class="btn-blue" id="btnAddToCart">Sepete Ekle</button>
+                </div>
+
+                <h3 class="section-title">Kitap Özeti</h3>
+                <p class="book-description" id="bookDescription">
+                    Distopik gelecek...
+                </p>
+
+                <h3 class="section-title">Ürün Detayları</h3>
+                <table class="meta-table">
+                    <tbody>
+                        <tr>
+                            <td>Yayınevi</td>
+                            <td id="bookPublisher">Can Yayınları</td>
+                        </tr>
+                        <tr>
+                            <td>Sayfa Sayısı</td>
+                            <td id="bookPageCount">352</td>
+                        </tr>
+                        <tr>
+                            <td>İletişim</td>
+                            <td id="bookPublisherMail">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+    <script src="scripts/detay.js"></script>
+</body>
+</html>

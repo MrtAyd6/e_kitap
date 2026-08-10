@@ -81,7 +81,7 @@ public class YayineviDAO {
 
     public List<Yayinevi> tumYayinevleriniGetir(){
         List<Yayinevi> yayineviListesi = new ArrayList<>();
-        String sql = "SELECT * FROM yayinevi";
+        String sql = "SELECT * FROM yayinevi ORDER BY Yayinevi_Adi";
 
         try(
                 Connection connection = Veritabani_Islemleri.dbBaglanti();
@@ -101,5 +101,31 @@ public class YayineviDAO {
             System.out.println("Yayinevleri listlenirken bir hata oluştu: " + e.getMessage());
         }
         return yayineviListesi;
+    }
+
+    public Yayinevi yayineviGetir(int yayinevi_id){
+        Yayinevi yayinevi = null;
+        String sql = "SELECT * FROM yayinevi WHERE Yayinevi_Id = ?";
+
+        try(
+                Connection connection = Veritabani_Islemleri.dbBaglanti();
+                PreparedStatement statement = connection.prepareStatement(sql);
+        ){
+            statement.setInt(1, yayinevi_id);
+
+            try(
+                    ResultSet rs = statement.executeQuery();
+            ) {
+                if (rs.next()){
+                    yayinevi = new Yayinevi();
+                    yayinevi.setYayinevi_id(rs.getInt("Yayinevi_Id"));
+                    yayinevi.setYayinevi_adi(rs.getString("Yayinevi_Adi"));
+                    yayinevi.setYayinevi_mail(rs.getString("Yayinevi_Mail"));
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Yayinevi çekilirken bir hata oluştu: " + e.getMessage());
+        }
+        return yayinevi;
     }
 }
