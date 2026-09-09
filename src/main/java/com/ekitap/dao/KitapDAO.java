@@ -12,7 +12,8 @@ import java.util.List;
 
 public class KitapDAO {
     public boolean kitapEkle(Kitap kitap){
-        String sql = "INSERT INTO kitap (Kitap_Adi, Yazar_Id, Kategori_Id, Yayinevi_Id, Sayfa_Sayisi, Stok_Sayisi, Fiyat, Aciklama) VALUES (?,?,?,?,?,?,?,?)";
+        String sql = "INSERT INTO kitap (Kitap_Adi, Yazar_Id, Kategori_Id, Yayinevi_Id, " +
+                "Sayfa_Sayisi, Stok_Sayisi, Fiyat, Aciklama) VALUES (?,?,?,?,?,?,?,?)";
         boolean basarili = false;
 
         try (
@@ -67,7 +68,6 @@ public class KitapDAO {
         }
         return basarili;
     }
-
     public boolean kitapSil(int kitap_id){
         String sql = "DELETE FROM kitap WHERE Kitap_Id = ?";
         boolean basarili = false;

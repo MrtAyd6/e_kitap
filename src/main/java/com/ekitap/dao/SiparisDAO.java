@@ -4,6 +4,7 @@ import com.ekitap.model.Siparis;
 import com.ekitap.util.Veritabani_Islemleri;
 
 import java.sql.Connection;
+import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -12,27 +13,87 @@ import java.util.List;
 
 public class SiparisDAO {
 
-    public boolean siparisEkle(Siparis siparis){
-        String sql = "INSERT INTO siparis (Kullanici_Id, Kitap_Id, Siparis_Tutar, Siparis_Tarih) VALUES (?,?,?,?)";
-        boolean basarili = false;
+    public boolean siparisEkle(int kullaniciId, List<Integer> kitapIdleri){
+        Connection connection = null;
+        try {
+            connection = Veritabani_Islemleri.dbBaglanti();
+            connection.setAutoCommit(false); // Transaction başlat
 
-        try(
-                Connection connection = Veritabani_Islemleri.dbBaglanti();
-                PreparedStatement statement = connection.prepareStatement(sql);
-                ) {
-            statement.setInt(1, siparis.getKullanici_id());
-            statement.setInt(2, siparis.getKitap_id());
-            statement.setDouble(3, siparis.getSiparis_tutar());
-            statement.setDate(4, siparis.getSiparis_tarih());
+            double toplamTutar = 0;
+            Date bugun = new Date(System.currentTimeMillis());
 
-            if (statement.executeUpdate() > 0){
-                basarili = true;
-                System.out.println("Sipariş başarıyla eklendi...");
+            for (int kitapId : kitapIdleri) {
+                // 1. Stok kontrolü ve azaltma
+                String stokSql = "UPDATE kitap SET Stok_Sayisi = Stok_Sayisi - 1 WHERE Kitap_Id = ? AND Stok_Sayisi >= 1";
+                PreparedStatement stokStmt = connection.prepareStatement(stokSql);
+                stokStmt.setInt(1, kitapId);
+                if (stokStmt.executeUpdate() == 0) {
+                    connection.rollback(); // Stok yoksa tüm işlemi geri al
+                    System.out.println("Stok yetersiz, işlem geri alındı. Kitap ID: " + kitapId);
+                    return false;
+                }
+                stokStmt.close();
+
+                // 2. Kitap fiyatını al
+                String fiyatSql = "SELECT Fiyat FROM kitap WHERE Kitap_Id = ?";
+                PreparedStatement fiyatStmt = connection.prepareStatement(fiyatSql);
+                fiyatStmt.setInt(1, kitapId);
+                ResultSet rs = fiyatStmt.executeQuery();
+                double fiyat = 0;
+                if (rs.next()) {
+                    fiyat = rs.getDouble("Fiyat");
+                }
+                rs.close();
+                fiyatStmt.close();
+
+                // 3. Sipariş kaydı oluştur
+                String siparisSql = "INSERT INTO siparis (Kullanici_Id, Kitap_Id, Siparis_Tutar, Siparis_Tarih) VALUES (?,?,?,?)";
+                PreparedStatement siparisStmt = connection.prepareStatement(siparisSql);
+                siparisStmt.setInt(1, kullaniciId);
+                siparisStmt.setInt(2, kitapId);
+                siparisStmt.setDouble(3, fiyat);
+                siparisStmt.setDate(4, bugun);
+                siparisStmt.executeUpdate();
+                siparisStmt.close();
+
+                toplamTutar += fiyat;
             }
+
+            // 4. Bakiye kontrolü ve düşürme
+            String bakiyeSql = "UPDATE kullanici SET Kullanici_Bakiye = Kullanici_Bakiye - ? WHERE Kullanici_Id = ? AND Kullanici_Bakiye >= ?";
+            PreparedStatement bakiyeStmt = connection.prepareStatement(bakiyeSql);
+            bakiyeStmt.setDouble(1, toplamTutar);
+            bakiyeStmt.setInt(2, kullaniciId);
+            bakiyeStmt.setDouble(3, toplamTutar);
+            if (bakiyeStmt.executeUpdate() == 0) {
+                connection.rollback(); // Bakiye yetersizse tüm işlemi geri al
+                System.out.println("Bakiye yetersiz, işlem geri alındı.");
+                return false;
+            }
+            bakiyeStmt.close();
+
+            connection.commit(); // Her şey başarılıysa onayla
+            System.out.println("Sipariş başarıyla oluşturuldu.");
+            return true;
+
         } catch (SQLException e) {
-            System.out.println("Sipariş eklenirken bir hata oluştu: " + e.getMessage());
+            try {
+                if (connection != null) connection.rollback();
+            } catch (SQLException ex) {
+                System.out.println("Rollback sırasında hata: " + ex.getMessage());
+            }
+            System.out.println("Sipariş oluşturulurken hata: " + e.getMessage());
+            return false;
+        } finally {
+            try {
+                if (connection != null) {
+                    connection.setAutoCommit(true);
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Bağlantı kapatılırken hata: " + e.getMessage());
+            }
         }
-        return basarili;
     }
 
     public boolean siparisGuncelle(Siparis siparis){

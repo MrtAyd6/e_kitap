@@ -111,6 +111,33 @@ public class KullaniciDAO {
         return kullaniciListesi;
     }
 
+    public Kullanici kullaniciGetir(int kullaniciId){
+        String sql = "SELECT * FROM kullanici WHERE Kullanici_Id = ?";
+        Kullanici kullanici = null;
+
+        try(
+                Connection connection = Veritabani_Islemleri.dbBaglanti();
+                PreparedStatement statement = connection.prepareStatement(sql);
+                ) {
+            statement.setInt(1, kullaniciId);
+
+            try(ResultSet rs = statement.executeQuery()){
+                if(rs.next()){
+                    kullanici = new Kullanici();
+                    kullanici.setKullanici_id(rs.getInt("Kullanici_Id"));
+                    kullanici.setKullanici_adi(rs.getString("Kullanici_Adi"));
+                    kullanici.setKullanici_sifre(rs.getString("Kullanici_Sifre"));
+                    kullanici.setKullanici_isim(rs.getString("Kullanici_Isim"));
+                    kullanici.setKullanici_bakiye(rs.getDouble("Kullanici_Bakiye"));
+                    kullanici.setKullanici_rol(rs.getString("Kullanici_Rol"));
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Kullanıcı getirilirken bir hata oluştu: " + e.getMessage());
+        }
+        return kullanici;
+    }
+
     public Kullanici girisYap(String girilenAd, String girilenSifre){
         String sql = "SELECT * FROM kullanici WHERE Kullanici_Adi = ? AND Kullanici_Sifre = ?";
         Kullanici bulunanKullanici = null;

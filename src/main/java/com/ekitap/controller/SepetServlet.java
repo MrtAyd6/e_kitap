@@ -15,7 +15,6 @@ import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.sql.Date;
 import java.util.*;
 
 @WebServlet("/api/sepet/*")
@@ -193,60 +192,21 @@ public class SepetServlet extends HttpServlet {
             return;
         }
 
-        //Toplam tutarı hesapla ve bakiye kontrolü yap
-        double toplamTutar = 0;
-        for (int kitapId : sepet){
-            Kitap kitap = kitapDAO.kitapGetir(kitapId);
-            if (kitap != null){
-                toplamTutar += kitap.getFiyat();
+        //Transaction destekli sipariş oluşturma (stok azaltma + sipariş kaydı + bakiye düşürme)
+        boolean sonuc = siparisDAO.siparisEkle(kullanici.getKullanici_id(), sepet);
+
+        if (sonuc){
+            //Session'daki kullanıcı bilgisini veritabanından güncel olarak çek
+            Kullanici guncelKullanici = kullaniciDAO.kullaniciGetir(kullanici.getKullanici_id());
+            if (guncelKullanici != null){
+                session.setAttribute("girisYapanKullanici", guncelKullanici);
             }
-        }
-
-        if (kullanici.getKullanici_bakiye() < toplamTutar){
-            out.print("{\"success\": false, \"message\": \"Yetersiz bakiye. Bakiyeniz: " + kullanici.getKullanici_bakiye() + " TL, Toplam tutar: " + toplamTutar + " TL\"}");
-            return;
-        }
-
-        //Her kitap için sipariş oluştur
-        Date bugun = new Date(System.currentTimeMillis());
-        boolean hepsiBitti = true;
-
-        for (int kitapId : sepet){
-            Kitap kitap = kitapDAO.kitapGetir(kitapId);
-
-            //Stok kontrolü ve azaltma
-            if (kitap == null || kitap.getStok_sayisi() <= 0){
-                //Bu kitap tükendi, atla
-                continue;
-            }
-
-            if (!kitapDAO.stokAzalt(kitapId, 1)){
-                hepsiBitti = false;
-                continue;
-            }
-
-            Siparis siparis = new Siparis();
-            siparis.setKullanici_id(kullanici.getKullanici_id());
-            siparis.setKitap_id(kitapId);
-            siparis.setSiparis_tutar(kitap.getFiyat());
-            siparis.setSiparis_tarih(bugun);
-
-            if (!siparisDAO.siparisEkle(siparis)){
-                hepsiBitti = false;
-            }
-        }
-
-        if (hepsiBitti){
-            //Bakiyeyi düşür ve sessionı güncelle
-            kullanici.setKullanici_bakiye(kullanici.getKullanici_bakiye() - toplamTutar);
-            session.setAttribute("girisYapanKullanici", kullanici);
-            kullaniciDAO.kullaniciGuncelle(kullanici);
 
             //Sepeti temizle
             session.removeAttribute("sepet");
             out.print("{\"success\": true, \"message\": \"Siparişiniz başarıyla oluşturuldu\"}");
         }else{
-            out.print("{\"success\": false, \"message\": \"Bazı siparişler oluşturulamadı.\"}");
+            out.print("{\"success\": false, \"message\": \"Sipariş oluşturulamadı. Stok veya bakiye yetersiz.\"}");
         }
     }
 

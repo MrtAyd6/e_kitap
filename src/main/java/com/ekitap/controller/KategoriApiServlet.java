@@ -16,7 +16,7 @@ import java.util.List;
 public class KategoriApiServlet extends HttpServlet {
 
     private final KategoriDAO dao = new KategoriDAO();
-    private  final Gson gson = new Gson();
+    private final Gson gson = new Gson();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException{
